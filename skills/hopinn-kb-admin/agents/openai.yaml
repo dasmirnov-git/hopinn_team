@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hopinn KB Admin"
+  short_description: "Публикует входящие в базу Hopinn"
+  default_prompt: "Use $hopinn-kb-admin to review and publish Hopinn knowledge base inbox packages."
