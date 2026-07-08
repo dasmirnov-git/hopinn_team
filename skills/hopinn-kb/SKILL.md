@@ -26,6 +26,7 @@ This is the user skill for the v1 Hopinn knowledge base workflow.
 Allowed:
 
 - find and validate the local `Hopinn_ai_kb` folder;
+- save a verified local `Hopinn_ai_kb` path in the user-local config after explicit user confirmation;
 - read canonical context files;
 - help the user set up and check Obsidian;
 - prepare publication proposals;
@@ -38,6 +39,7 @@ Not allowed:
 - use `90_Входящие` as verified context;
 - bypass Google Drive or filesystem permissions;
 - store secrets, tokens, passwords, bank access, passport data, or closed personal data;
+- silently edit shell profile files or global environment variables;
 - silently change Obsidian settings.
 
 ## Proactive Use
@@ -67,21 +69,45 @@ Use this format in package metadata and proposed log entries:
 
 ## Setup
 
+Use `~/.codex/hopinn-kb/config.json` as the user-local config. It stores the verified local KB path so future runs can reuse it instead of searching Google Drive every time. The config must include a short human-readable `purpose` field explaining why it exists.
+
+Suggested config shape:
+
+```json
+{
+  "kb_path": "/absolute/path/to/Hopinn_ai_kb",
+  "purpose": "Stores the verified local Hopinn_ai_kb path so agents can reuse it without searching Google Drive on every run.",
+  "updated_at": "2026-07-08T20:30:00+03:00",
+  "validated_markers": [
+    "00_INDEX.md",
+    "00_Система_знаний/SCHEMA.md",
+    "00_Система_знаний/PUBLISHING.md",
+    "90_Входящие/README.md"
+  ]
+}
+```
+
 1. Find the local knowledge base path in this order:
    - `HOPINN_KB_PATH`;
-   - a previously saved user-local setting if the agent environment provides one;
+   - `kb_path` from `~/.codex/hopinn-kb/config.json`;
+   - another previously saved user-local setting if the agent environment provides one;
    - common Google Drive locations containing `Hopinn_ai_kb`;
    - ask the user for the path.
-2. Verify that these files or folders exist:
+2. Treat `HOPINN_KB_PATH` as an explicit override. If it is set and points to a valid base, use it even when the config contains another path.
+3. Verify that these files or folders exist:
    - `00_INDEX.md`;
    - `00_Система_знаний/SCHEMA.md`;
    - `00_Система_знаний/PUBLISHING.md`;
    - `90_Входящие/README.md`.
-3. Check that canonical files are readable.
-4. Check that a package can be created in `90_Входящие`. If testing write access, create a tiny diagnostic file only with user confirmation and remove it only with user confirmation.
-5. If the user uses Obsidian, check that `.obsidian-<login>` exists. If it does not, tell the user to ask the administrator to create a personal profile.
+4. If the path was found outside the config, show it to the user and ask whether to save it in `~/.codex/hopinn-kb/config.json` for future runs. Save only after explicit confirmation.
+5. If the config path is missing or invalid, find the base again and offer to update the config after validation.
+6. Check that canonical files are readable.
+7. Check that a package can be created in `90_Входящие`. If testing write access, create a tiny diagnostic file only with user confirmation and remove it only with user confirmation.
+8. If the user uses Obsidian, check that `.obsidian-<login>` exists. If it does not, tell the user to ask the administrator to create a personal profile.
 
-Report setup results briefly: path, read access, inbox write access, Obsidian profile status, and any blocker.
+Do not edit `.zshrc`, `.zprofile`, `.bashrc`, launchctl environment, or other shell/global settings unless the user explicitly asks for that exact change. Prefer the user-local config because GUI apps may not inherit shell environment variables.
+
+Report setup results briefly: path, path source (`HOPINN_KB_PATH`, config, search, or user-provided), config saved/updated/not saved, read access, inbox write access, Obsidian profile status, and any blocker.
 
 ## Obsidian Setup And Check
 

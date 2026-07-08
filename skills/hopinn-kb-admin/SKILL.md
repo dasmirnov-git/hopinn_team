@@ -25,6 +25,7 @@ This is the administrator skill for the v1 Hopinn knowledge base workflow.
 Allowed:
 
 - read all canonical knowledge base files;
+- save a verified local `Hopinn_ai_kb` path in the user-local config after explicit administrator confirmation;
 - review packages in `90_Входящие`;
 - prepare a diff for publication;
 - create snapshots before publication;
@@ -41,12 +42,40 @@ Not allowed:
 - bypass Google Drive or filesystem permissions;
 - hide conflicts or sensitive-data risks;
 - delete or overwrite `.obsidian`, `.obsidian-template`, or `.obsidian-<login>` without explicit confirmation;
+- silently edit shell profile files or global environment variables;
 - push to backup Git automatically unless the administrator explicitly asks.
 
 ## Setup
 
-1. Find `Hopinn_ai_kb` using `HOPINN_KB_PATH`, a saved local setting, common Google Drive locations, or an explicit user-provided path.
-2. Verify:
+Use the same user-local config as the regular Hopinn KB skill: `~/.codex/hopinn-kb/config.json`. It stores the verified local KB path so both user and admin workflows can reuse it instead of searching Google Drive every time. The config must include a short human-readable `purpose` field explaining why it exists.
+
+Suggested config shape:
+
+```json
+{
+  "kb_path": "/absolute/path/to/Hopinn_ai_kb",
+  "purpose": "Stores the verified local Hopinn_ai_kb path so agents can reuse it without searching Google Drive on every run.",
+  "updated_at": "2026-07-08T20:30:00+03:00",
+  "validated_markers": [
+    "00_INDEX.md",
+    "00_Система_знаний/SCHEMA.md",
+    "00_Система_знаний/PUBLISHING.md",
+    "00_Система_знаний/PUBLICATION_LOG.md",
+    "90_Входящие",
+    "99_Архив/Публикации",
+    "99_Архив/Снимки"
+  ]
+}
+```
+
+1. Find `Hopinn_ai_kb` in this order:
+   - `HOPINN_KB_PATH`;
+   - `kb_path` from `~/.codex/hopinn-kb/config.json`;
+   - another saved local setting if the agent environment provides one;
+   - common Google Drive locations;
+   - an explicit user-provided path.
+2. Treat `HOPINN_KB_PATH` as an explicit override. If it is set and points to a valid base, use it even when the config contains another path.
+3. Verify:
    - `00_INDEX.md`;
    - `00_Система_знаний/SCHEMA.md`;
    - `00_Система_знаний/PUBLISHING.md`;
@@ -54,8 +83,12 @@ Not allowed:
    - `90_Входящие`;
    - `99_Архив/Публикации`;
    - `99_Архив/Снимки`.
-3. Check write access to canonical files only if the administrator asks to publish.
-4. Warn if Google Drive sync appears incomplete or if conflict copies are present.
+4. If the path was found outside the config, show it to the administrator and ask whether to save it in `~/.codex/hopinn-kb/config.json` for future runs. Save only after explicit confirmation.
+5. If the config path is missing or invalid, find the base again and offer to update the config after validation.
+6. Check write access to canonical files only if the administrator asks to publish.
+7. Warn if Google Drive sync appears incomplete or if conflict copies are present.
+
+Do not edit `.zshrc`, `.zprofile`, `.bashrc`, launchctl environment, or other shell/global settings unless the administrator explicitly asks for that exact change. Prefer the user-local config because GUI apps may not inherit shell environment variables.
 
 ## Obsidian Administration
 
