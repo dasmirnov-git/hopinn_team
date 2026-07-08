@@ -7,10 +7,14 @@ description: >
   finished work result as a publication package, running preflight checks, and
   submitting the package to 90_Входящие. Also helps users set up, check, and
   troubleshoot Obsidian for Hopinn_ai_kb with a personal Obsidian profile
-  folder. Use when the user says to use Hopinn knowledge base context, connect
-  Hopinn KB, save a result to the Hopinn knowledge base, prepare a publication
-  package, set up Obsidian, check Obsidian, or fix Obsidian access. This skill
-  must not modify canonical knowledge base files directly.
+  folder. Use proactively, even without an explicit user request, when the task
+  is clearly related to Hopinn, Hop-in, HopInn, Secret Hotels, secrethotels.ru,
+  Hopinn_ai_kb, Hopinn_docs, blind booking, opaque booking, the Hopinn pilot,
+  TravelLine hotel integration, or other project work. Also use when the user
+  says to use Hopinn knowledge base context, connect Hopinn KB, save a result to
+  the Hopinn knowledge base, prepare a publication package, set up Obsidian,
+  check Obsidian, or fix Obsidian access. This skill must not modify canonical
+  knowledge base files directly.
 ---
 
 # Hopinn KB
@@ -35,6 +39,31 @@ Not allowed:
 - bypass Google Drive or filesystem permissions;
 - store secrets, tokens, passwords, bank access, passport data, or closed personal data;
 - silently change Obsidian settings.
+
+## Proactive Use
+
+If a task appears related to Hopinn, Hop-in, HopInn, Secret Hotels, `secrethotels.ru`, blind booking, opaque booking, TravelLine integration, the pilot, prototypes, market sizing, investors, hotels, or any other project-specific Hopinn work, use this skill automatically before answering or acting.
+
+Default behavior:
+
+1. Find and validate `Hopinn_ai_kb`.
+2. Read `00_INDEX.md`.
+3. Load the relevant canonical context files for the task.
+4. Tell the user which context files were used.
+5. Continue the task using the loaded context.
+
+If the base cannot be found or read, say so directly and continue only with a clear caveat.
+
+Automatic context loading does not grant permission to edit canonical files. Canonical changes still go through `90_Входящие` and administrator publication.
+
+## User Identity
+
+For publication packages and improvement notes, use the user's display name, not a generic label. If the display name is unknown, ask once before creating a package.
+
+Use this format in package metadata and proposed log entries:
+
+- `author: Дмитрий С.`
+- `Автор / инициатор: Дмитрий С.; внесено Codex`
 
 ## Setup
 
@@ -123,6 +152,35 @@ When the user asks to use Hopinn context:
 7. Tell the user which context files were used.
 
 If context is missing, stale, contradictory, or blocked by permissions, say so directly. Do not invent project facts.
+
+## Improvement Notes
+
+During Hopinn work, watch for reusable improvements:
+
+- the skill missed relevant context;
+- setup or Obsidian instructions were confusing;
+- the base had stale, missing, duplicated, or contradictory content;
+- a workflow required manual steps that should become a skill instruction;
+- a recurring bug or friction appeared in Google Drive, Obsidian, package publication, integrations, or AI usage.
+
+When this happens:
+
+1. Mention the improvement briefly at the end of the work.
+2. If the user agrees, create a package in `90_Входящие` proposing an update to `00_Система_знаний/IMPROVEMENTS.md` or to the relevant skill.
+3. Do not edit `IMPROVEMENTS.md` directly.
+
+Suggested improvement entry fields:
+
+- id;
+- date;
+- reporter;
+- component;
+- severity;
+- status;
+- what happened;
+- impact;
+- proposed next action;
+- linked files or task.
 
 ## Preparing a Package
 

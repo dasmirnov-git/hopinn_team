@@ -10,10 +10,10 @@ description: >
   Obsidian profile folders from .obsidian-template, auditing profile settings,
   and safely handling accidental shared .obsidian folders. Use when the user asks
   to review inbox packages, publish a Hopinn KB package, run admin review, update
-  the canonical Hopinn knowledge base, garden the Hopinn KB, create Obsidian
-  profiles, check Obsidian profiles, or clean up Obsidian setup. This skill must
-  ask for explicit confirmation before changing canonical files or Obsidian
-  profile files.
+  the canonical Hopinn knowledge base, garden the Hopinn KB, groom or update the
+  Hopinn improvement backlog, create Obsidian profiles, check Obsidian profiles,
+  or clean up Obsidian setup. This skill must ask for explicit confirmation
+  before changing canonical files or Obsidian profile files.
 ---
 
 # Hopinn KB Admin
@@ -218,3 +218,40 @@ When asked to audit or garden the base:
 3. Review `OPEN_QUESTIONS.md` for parked or old questions.
 4. Prepare a report in `00_Система_знаний/GARDENER_REPORTS.md`.
 5. Suggest safe fixes, but apply them only after confirmation.
+
+## Improvement Backlog
+
+Use this section when the administrator asks to record, review, groom, or apply improvements from `00_Система_знаний/IMPROVEMENTS.md`.
+
+Allowed:
+
+- add confirmed improvement entries to the canonical backlog;
+- group repeated issues into themes;
+- propose changes to KB structure, templates, skills, Obsidian setup, package workflow, or integrations;
+- mark entries as `accepted`, `in_progress`, `done`, `wont_do`, or `superseded`;
+- open follow-up publication packages when an improvement needs wider review.
+
+Workflow:
+
+1. Read `00_Система_знаний/IMPROVEMENTS.md`, `PUBLICATION_LOG.md`, and recent `GARDENER_REPORTS.md`.
+2. Group entries by component:
+   - `kb-content`;
+   - `kb-process`;
+   - `hopinn-kb`;
+   - `hopinn-kb-admin`;
+   - `obsidian`;
+   - `google-drive`;
+   - `integrations`;
+   - `other`.
+3. Separate bugs from improvements:
+   - bug = something failed, misled the agent, broke a link, lost context, or caused avoidable manual work;
+   - improvement = a better rule, template, trigger, automation, or documentation pattern.
+4. For each entry, decide the next action:
+   - fix now;
+   - create a package;
+   - update a skill;
+   - add an open question;
+   - leave for later;
+   - reject with reason.
+5. Before editing canonical files or skill files, show a concise diff plan and ask for explicit confirmation unless the administrator has already explicitly requested the change.
+6. After changes, update `IMPROVEMENTS.md`, related logs, `PUBLICATION_LOG.md`, and `GARDENER_REPORTS.md`.
