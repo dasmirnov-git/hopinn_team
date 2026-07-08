@@ -1,4 +1,4 @@
 interface:
   display_name: "Hopinn KB"
-  short_description: "Подключает базу знаний Hopinn"
+  short_description: "Подключает базу и Obsidian Hopinn"
   default_prompt: "Use $hopinn-kb to connect Hopinn knowledge base context for this task."

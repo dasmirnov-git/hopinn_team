@@ -5,11 +5,15 @@ description: >
   publishing packages from Hopinn_ai_kb/90_Входящие. Supports queue review,
   package validation, duplicate and conflict checks, canonical diff preparation,
   creating pre-publication snapshots, updating canonical Markdown files, updating
-  indexes and logs, archiving processed packages, and post-publish checks. Use
-  when the user asks to review inbox packages, publish a Hopinn KB package, run
-  admin review, update the canonical Hopinn knowledge base, or garden the Hopinn
-  KB. This skill must ask for explicit confirmation before changing canonical
-  files.
+  indexes and logs, archiving processed packages, and post-publish checks. Also
+  supports administrator tasks for Obsidian, including creating personal
+  Obsidian profile folders from .obsidian-template, auditing profile settings,
+  and safely handling accidental shared .obsidian folders. Use when the user asks
+  to review inbox packages, publish a Hopinn KB package, run admin review, update
+  the canonical Hopinn knowledge base, garden the Hopinn KB, create Obsidian
+  profiles, check Obsidian profiles, or clean up Obsidian setup. This skill must
+  ask for explicit confirmation before changing canonical files or Obsidian
+  profile files.
 ---
 
 # Hopinn KB Admin
@@ -25,6 +29,7 @@ Allowed:
 - prepare a diff for publication;
 - create snapshots before publication;
 - update canonical files only after explicit administrator confirmation;
+- create and check personal Obsidian profiles after confirmation;
 - update indexes, logs, publication log, and archive status;
 - prepare backup instructions if an external Git repository is configured.
 
@@ -35,6 +40,7 @@ Not allowed:
 - treat `90_Входящие` as canonical knowledge;
 - bypass Google Drive or filesystem permissions;
 - hide conflicts or sensitive-data risks;
+- delete or overwrite `.obsidian`, `.obsidian-template`, or `.obsidian-<login>` without explicit confirmation;
 - push to backup Git automatically unless the administrator explicitly asks.
 
 ## Setup
@@ -50,6 +56,67 @@ Not allowed:
    - `99_Архив/Снимки`.
 3. Check write access to canonical files only if the administrator asks to publish.
 4. Warn if Google Drive sync appears incomplete or if conflict copies are present.
+
+## Obsidian Administration
+
+Use this section when the administrator asks to set up, check, or clean up Obsidian for the team.
+
+### Create Personal Profile
+
+1. Confirm the user login and exact profile folder name:
+   - expected format: `.obsidian-<login>`;
+   - use lowercase Latin letters, digits, and hyphens when possible.
+2. Verify `.obsidian-template` exists.
+3. Verify the target profile folder does not already exist.
+4. Show the planned action and ask for explicit confirmation.
+5. Copy `.obsidian-template` to `.obsidian-<login>`.
+6. Check the copied files:
+   - `app.json`;
+   - `appearance.json`;
+   - `core-plugins.json`;
+   - `graph.json`;
+   - `templates.json`.
+7. Tell the administrator to grant edit access to that profile only for the matching user if Google Drive permissions allow folder-level sharing.
+8. Give the user-facing instruction:
+   - open `Hopinn_ai_kb` as a vault;
+   - set **Settings → Files and links → Override config folder** to `.obsidian-<login>`;
+   - restart the vault.
+
+### Audit Profiles
+
+1. List `.obsidian-template`, `.obsidian`, and `.obsidian-*` folders at the vault root.
+2. For each personal profile, check required files and whether `workspace.json` exists.
+3. Check `graph.json` exclusions. It should exclude:
+   - `90_Входящие`;
+   - `99_Архив/Публикации`;
+   - `.obsidian-template`;
+   - other personal `.obsidian-*` folders when practical.
+4. Warn about profile folders with broad or unclear ownership. The skill cannot prove Google Drive sharing permissions unless external tools are available.
+5. Report:
+   - profiles ok;
+   - profiles missing files;
+   - accidental shared `.obsidian`;
+   - suggested next action.
+
+### Handle Accidental `.obsidian`
+
+If a shared `.obsidian` folder exists:
+
+1. Inspect its files before doing anything.
+2. If the active user has already switched to a personal profile and the shared folder contains only startup settings, recommend archiving it rather than deleting immediately.
+3. Ask for explicit confirmation before any move, rename, archive, or deletion.
+4. Prefer a reversible action:
+   - move to `99_Архив/Снимки/obsidian-shared-<timestamp>`; or
+   - rename to `.obsidian-unused-<date>` if the filesystem and sync rules allow it.
+5. Do not remove it automatically. The user has a global rule against deleting files without explicit confirmation.
+
+### Troubleshooting Hints
+
+- If Obsidian opens the wrong vault, ask the user to use **Open another vault** and select the `Hopinn_ai_kb` folder.
+- If settings are not applied, check `Override config folder`.
+- If the graph is noisy, check `graph.json` exclusions.
+- If files appear as cloud placeholders, ask the user to make `Hopinn_ai_kb` available offline in Google Drive for desktop.
+- If several users edit the same profile, stop and create separate `.obsidian-<login>` profiles.
 
 ## Queue Review
 

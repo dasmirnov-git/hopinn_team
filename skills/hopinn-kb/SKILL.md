@@ -5,10 +5,12 @@ description: >
   first-time setup, finding the local Hopinn_ai_kb folder, checking offline file
   access, loading relevant canonical context into a local task, preparing a
   finished work result as a publication package, running preflight checks, and
-  submitting the package to 90_Входящие. Use when the user says to use Hopinn
-  knowledge base context, connect Hopinn KB, save a result to the Hopinn
-  knowledge base, or prepare a publication package. This skill must not modify
-  canonical knowledge base files directly.
+  submitting the package to 90_Входящие. Also helps users set up, check, and
+  troubleshoot Obsidian for Hopinn_ai_kb with a personal Obsidian profile
+  folder. Use when the user says to use Hopinn knowledge base context, connect
+  Hopinn KB, save a result to the Hopinn knowledge base, prepare a publication
+  package, set up Obsidian, check Obsidian, or fix Obsidian access. This skill
+  must not modify canonical knowledge base files directly.
 ---
 
 # Hopinn KB
@@ -21,6 +23,7 @@ Allowed:
 
 - find and validate the local `Hopinn_ai_kb` folder;
 - read canonical context files;
+- help the user set up and check Obsidian;
 - prepare publication proposals;
 - write only to `90_Входящие`;
 - ask the user before creating or changing a package.
@@ -50,6 +53,58 @@ Not allowed:
 5. If the user uses Obsidian, check that `.obsidian-<login>` exists. If it does not, tell the user to ask the administrator to create a personal profile.
 
 Report setup results briefly: path, read access, inbox write access, Obsidian profile status, and any blocker.
+
+## Obsidian Setup And Check
+
+Trigger examples:
+
+- «Настрой Obsidian для базы Hopinn».
+- «Проверь Obsidian».
+- «Почему Obsidian не видит базу Hopinn?»
+- «Проверь, правильно ли у меня настроен vault».
+
+Workflow:
+
+1. Find `Hopinn_ai_kb` using the normal setup flow.
+2. Check that Obsidian is installed if the local OS allows it:
+   - macOS common path: `/Applications/Obsidian.app`;
+   - otherwise ask the user to confirm installation.
+3. Check that the user has a personal config folder:
+   - expected format: `.obsidian-<login>`;
+   - for unknown login, ask the user what folder name the administrator assigned.
+4. If local Obsidian app config is readable, check whether `Hopinn_ai_kb` is registered as a vault.
+5. Ask the user to verify **Settings → Files and links → Override config folder** equals the personal config folder. Do not assume UI state unless it is visible in local files.
+6. Check the personal profile files:
+   - `app.json`;
+   - `appearance.json`;
+   - `core-plugins.json`;
+   - `graph.json`;
+   - `templates.json`;
+   - `workspace.json` if the vault has already been opened.
+7. Check whether a shared `.obsidian` folder exists in the vault. If it exists:
+   - explain that it is usually created before switching to a personal profile;
+   - do not delete it;
+   - ask the user to contact the administrator or use `hopinn-kb-admin`.
+8. Check graph/search exclusions if `graph.json` is readable. It should exclude:
+   - `90_Входящие`;
+   - `99_Архив/Публикации`;
+   - `.obsidian-template`;
+   - other personal `.obsidian-*` folders when practical.
+
+Report status as:
+
+```text
+Obsidian check:
+- Vault path: ...
+- Registered in Obsidian: yes/no/unknown
+- Personal profile: ok/missing
+- Override config folder: user-confirmed/needs-check/unknown
+- Shared .obsidian folder: absent/present
+- Graph exclusions: ok/needs-check
+- Next step: one concrete action
+```
+
+Do not launch GUI apps, edit Obsidian settings, remove `.obsidian`, or write diagnostic files unless the user explicitly asks and the environment permits it.
 
 ## Reading Context
 
