@@ -220,8 +220,8 @@ Publish only after explicit confirmation.
 
 1. Create new canonical files from the administrator context, not by blindly moving user-owned files when Google Drive ownership matters.
 2. Update existing canonical files.
-3. Update relevant `00_CONTEXT.md`, `INDEX.md`, `LOG.md`, and `EXTERNAL_LINKS.md`.
-4. Update `00_Система_знаний/PUBLICATION_LOG.md`.
+3. Update relevant `00_CONTEXT.md`, `INDEX.md`, and `EXTERNAL_LINKS.md`. Update a domain `LOG.md` only when the publication materially changes that domain; do not mirror cosmetic or system-only work into every local log.
+4. Always update `00_Система_знаний/PUBLICATION_LOG.md`. Add a root `00_INDEX.md` history item only for a major milestone, and add `GARDENER_REPORTS.md` entries only for an actual audit or gardening pass.
 5. Add or update `OPEN_QUESTIONS.md` if the package contains unresolved risks.
 6. If a prior document is replaced, set it to `superseded` or `archived` and link to the replacement.
 7. Mark the package outcome in its `PACKAGE.md`.
@@ -238,7 +238,8 @@ After writing:
 3. Check wikilinks and key relative paths.
 4. Check that root and local indexes still point to existing files.
 5. Check that no conflict copies appeared in Google Drive.
-6. Report changed files, snapshot path, archive path, and remaining risks.
+6. Run `ruby scripts/lint-hopinn-kb.rb "$HOPINN_KB_PATH"` from the `hopinn_team` repository when that script is available. If it is unavailable, run equivalent checks for frontmatter, allowed statuses, duplicate IDs, wikilinks, conflict copies, and likely secrets.
+7. Report changed files, snapshot path, archive path, lint result, and remaining risks.
 
 If a post-publish check fails, stop and offer rollback using the snapshot. Do not keep editing blindly.
 
