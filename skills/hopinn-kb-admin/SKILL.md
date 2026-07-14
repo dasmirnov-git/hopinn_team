@@ -162,6 +162,20 @@ When asked to review inbox:
 
 Do not read `proposed/` files as canonical context. Compare them against canonical files.
 
+## Canonical Path Review
+
+Keep canonical directions flat by default. During package review, publication, and gardening:
+
+- do not require or pre-create generic `Источники`, `Решения`, `Результаты`, or `Спецификации` folders;
+- permit, but do not require, a thematic folder when it groups at least 5 materials of one stable kind or topic;
+- also permit, but do not require, a thematic folder when the parent contains at least 10 meaningful files and grouping improves scanning;
+- permit a project folder from 3 related materials;
+- allow necessary structure for publication packages, snapshots, personal Obsidian profiles, self-contained skills or code bundles, permission boundaries, and large media or data bundles;
+- prefer one thematic level below a direction and subject names over vague chains such as `Результаты/Спецификации`;
+- flag empty folders, single-item folders, single-child chains, and folders created only for possible future use.
+
+These thresholds are permissions, not automatic restructuring triggers. Lint and gardening report candidates; they never move or delete files automatically.
+
 ## Package Validation
 
 For the selected package:
@@ -172,7 +186,8 @@ For the selected package:
 4. Look for secrets, tokens, passwords, bank access, passport data, and closed personal data.
 5. Check Markdown and YAML frontmatter of proposed canonical files.
 6. Verify target domains and status values against `00_Система_знаний/KNOWLEDGE_STATUS.md`.
-7. Check if proposed changes require a decision file.
+7. Verify proposed target paths against `00_Система_знаний/SCHEMA.md` and the canonical path review above.
+8. Check if proposed changes require a decision file.
 
 Hard stops block publication until fixed. Soft risks must be shown with options.
 
@@ -189,7 +204,8 @@ Before changing canonical files:
    - files to archive or supersede;
    - indexes and logs to update;
    - open questions to add or close.
-5. Ask the administrator to choose:
+5. Call out unnecessary nesting, any justified structural exception, and active links affected by a move.
+6. Ask the administrator to choose:
    - publish;
    - publish with edits;
    - return for changes;
@@ -218,7 +234,7 @@ Do not remove old snapshots without explicit confirmation.
 
 Publish only after explicit confirmation.
 
-1. Create new canonical files from the administrator context, not by blindly moving user-owned files when Google Drive ownership matters.
+1. Create new canonical files from the administrator context, not by blindly moving user-owned files when Google Drive ownership matters. Place them according to the canonical path review above.
 2. Update existing canonical files.
 3. Update relevant `00_CONTEXT.md`, `INDEX.md`, and `EXTERNAL_LINKS.md`. Update a domain `LOG.md` only when the publication materially changes that domain; do not mirror cosmetic or system-only work into every local log.
 4. Always update `00_Система_знаний/PUBLICATION_LOG.md`. Add a root `00_INDEX.md` history item only for a major milestone, and add `GARDENER_REPORTS.md` entries only for an actual audit or gardening pass.
@@ -249,9 +265,13 @@ When asked to audit or garden the base:
 
 1. Search for documents without `id`, `type`, `domain`, `status`, `owner`, `updated`, or `confidentiality`.
 2. Find likely duplicates, stale `draft` and `working_artifact` pages, broken links, and missing external source summaries.
-3. Review `OPEN_QUESTIONS.md` for parked or old questions.
-4. Prepare a report in `00_Система_знаний/GARDENER_REPORTS.md`.
-5. Suggest safe fixes, but apply them only after confirmation.
+3. Run the bundled lint and review its structural `WARN` and `INFO` findings.
+4. Check empty folders, folders with 1-2 materials, folders with 3-4 materials that may need the one-project exception, single-child chains, and nesting deeper than one thematic level.
+5. For a parent with at least 10 meaningful files, consider whether grouping would help, but do not treat a flat folder as a defect. For a thematic folder with at least 5 similar materials, do not require further splitting.
+6. Record why any project, technical, permission, archive, media, or data-bundle exception is retained when it would otherwise look excessive.
+7. Review `OPEN_QUESTIONS.md` for parked or old questions.
+8. Prepare a report in `00_Система_знаний/GARDENER_REPORTS.md` with candidates and recommended actions.
+9. Suggest safe fixes, but never move or delete files automatically; apply them only after confirmation and a snapshot.
 
 ## Improvement Backlog
 

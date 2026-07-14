@@ -208,6 +208,21 @@ Suggested improvement entry fields:
 - proposed next action;
 - linked files or task.
 
+## Choosing Canonical Paths
+
+When proposing target files for a package, read `00_Система_знаний/SCHEMA.md` and keep the base flat by default:
+
+- put content files directly in the relevant direction while the direction is small;
+- do not pre-create `Источники`, `Решения`, `Результаты`, `Спецификации`, or other folders for possible future use;
+- a thematic folder is permitted, but not required, when it can immediately group at least 5 materials of one stable kind or topic;
+- a thematic folder is also permitted, but not required, when its parent contains at least 10 meaningful files and grouping improves scanning;
+- a folder for one project is permitted from 3 related materials;
+- publication packages, snapshots, personal Obsidian profiles, self-contained skills or code bundles, permission boundaries, and large media or data bundles may use their own necessary structure;
+- prefer no more than one thematic level below a direction and use a subject name instead of a vague lifecycle chain such as `Результаты/Спецификации`;
+- do not propose empty folders, single-item folder chains, or folders created only "for later".
+
+The numbers above allow a folder; they do not require one. If classification is uncertain, propose the direction root and flag the path for administrator review.
+
 ## Preparing a Package
 
 Trigger examples:
@@ -219,7 +234,7 @@ Trigger examples:
 Workflow:
 
 1. Summarize what changed and why it should be saved.
-2. Identify the target domain and likely canonical files.
+2. Identify the target domain and likely canonical files using the canonical path rules above.
 3. Check for duplicates and contradictions in the relevant canonical context.
 4. Decide whether the material should be `draft`, `working_artifact`, `discussion`, or `current`.
 5. Collect sources and external links. A bare Google Docs link is not enough; add a short summary, owner, access level, and last checked date.
