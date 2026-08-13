@@ -1,0 +1,7 @@
+interface:
+  display_name: "LLM Wiki"
+  short_description: "Manage multiple isolated local LLM wikis"
+  default_prompt: "Use $llm-wiki to select or create the correct local project wiki and work with it safely."
+
+policy:
+  allow_implicit_invocation: true

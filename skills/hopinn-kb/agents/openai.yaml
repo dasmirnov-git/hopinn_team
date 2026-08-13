@@ -1,4 +1,0 @@
-interface:
-  display_name: "Hopinn KB"
-  short_description: "Автоматически подключает контекст Hopinn"
-  default_prompt: "Use $hopinn-kb proactively for any Hopinn, Hop-in, Secret Hotels, blind booking, or Hopinn_ai_kb task: connect the knowledge base context first, then continue the work."

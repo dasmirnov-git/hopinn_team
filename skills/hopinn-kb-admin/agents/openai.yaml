@@ -1,4 +1,0 @@
-interface:
-  display_name: "Hopinn KB Admin"
-  short_description: "Публикует, проверяет и улучшает базу Hopinn"
-  default_prompt: "Use $hopinn-kb-admin to review, publish, audit, garden, or groom improvements for Hopinn_ai_kb."

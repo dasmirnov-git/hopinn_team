@@ -1,48 +1,39 @@
-# hopinn_team
+# Hopinn Team — LLM Wiki
 
-Публичный репозиторий командных скиллов Hopinn.
+Публичный репозиторий единственного активного skill для базы знаний Hopinn.
 
-## Скиллы
+## Состав
 
-| Скилл | Назначение | Статус |
-| :--- | :--- | :--- |
-| `skills/hopinn-kb` | Пользовательский скилл для proactive-подключения `Hopinn_ai_kb`, чтения канонического контекста, Obsidian-проверок и подготовки пакетов в `90_Входящие`. | pilot v1 |
-| `skills/hopinn-kb-admin` | Администраторский скилл для разбора входящих, публикации, журналов, lint, Obsidian-профилей и груминга improvement backlog. | pilot v1 |
+- [`skills/llm-wiki`](skills/llm-wiki) — выбор зарегистрированной wiki, query, ingest, lint и контролируемое обновление знаний.
 
-## Инструкция для команды
-
-Пользовательская инструкция для рассылки лежит в [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md).
+Старые `hopinn-kb` и `hopinn-kb-admin` выведены из эксплуатации. Они не должны устанавливаться или использоваться для текущей базы Hopinn.
 
 ## Установка в Codex
 
-Попросите агента:
+Попросите Codex:
 
 ```text
-Установи skill hopinn-kb из репозитория https://github.com/dasmirnov-git/hopinn_team
+Установи skill llm-wiki из
+https://github.com/dasmirnov-git/hopinn_team/tree/main/skills/llm-wiki
 ```
 
-Администратору дополнительно:
-
-```text
-Установи skill hopinn-kb-admin из репозитория https://github.com/dasmirnov-git/hopinn_team
-```
-
-После установки пользовательского скилла скажите:
-
-```text
-Настрой работу с базой знаний Hopinn.
-```
-
-При настройке скилл найдёт локальную папку `Hopinn_ai_kb`, проверит её маркеры и предложит сохранить путь в `~/.codex/hopinn-kb/config.json`. Это нужно, чтобы следующие запуски брали проверенный путь из локальной настройки, а не искали Google Drive заново. Файл содержит пояснение `purpose`; shell-профили вроде `.zshrc` скилл не меняет без явной просьбы.
-
-После настройки скилл должен сам использовать базу на задачах, связанных с Hopinn, Hop-in, Secret Hotels, blind booking, пилотом или TravelLine, даже если пользователь отдельно не просит подключить контекст.
-
-## Lint базы
-
-После публикации администратор может проверить активную часть базы командой:
+Или установите вручную:
 
 ```bash
-ruby scripts/lint-hopinn-kb.rb "/absolute/path/to/Hopinn_ai_kb"
+git clone https://github.com/dasmirnov-git/hopinn_team.git
+mkdir -p ~/.codex/skills/llm-wiki
+cp -R hopinn_team/skills/llm-wiki/. ~/.codex/skills/llm-wiki/
 ```
 
-Проверка валидирует frontmatter, статусы, уникальность `id`, wiki-ссылки, конфликтующие копии Google Drive и очевидные секреты. Технический мусор выводится как предупреждение.
+После установки откройте новую задачу Codex. Содержимое wiki и локальный реестр в этот репозиторий не входят: каждый участник подключает общую папку `Hopinn_llm_wiki` через Google Drive и регистрирует её локальный путь под ID `hopinn`.
+
+## Быстрый вызов
+
+```text
+Используй LLM Wiki с ID hopinn. Ответь на вопрос по базе read-only,
+покажи использованные wiki-страницы и raw-источники, пробелы отметь явно.
+```
+
+Для добавления материала явно просите `ingest`; skill сохранит неизменяемый raw-снимок с provenance и SHA-256, обновит связанные страницы, `index.md` и `log.md`, затем запустит lint.
+
+Подробности реализации: [`skills/llm-wiki/README.md`](skills/llm-wiki/README.md).
